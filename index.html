@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PortFlow — Freelancer Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235953db'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='42' font-family='serif' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" data-page="home" aria-label="PortFlow trang chủ">
+        <span class="brand-mark">P</span>
+        <span>Port<span>Flow</span></span>
+      </button>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-link active" data-page="home">Khám phá</button>
+        <button class="nav-link" data-page="freelancers">Freelancer</button>
+        <button class="nav-link" data-page="projects">Dự án</button>
+        <button class="nav-link" id="adminNav" data-page="admin" style="display:none">Quản trị</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="notificationButton" aria-label="Thông báo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="outline-button" id="loginButton">Đăng nhập</button>
+        <button class="primary-button" id="signupButton">Bắt đầu</button>
+      </div>
+    </header>
+
+    <main id="app">
+      <section class="page active" id="homePage">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>KHOE TÁC PHẨM<br /><em>CHỐT DỰ ÁN</em></h1>
+            <p class="hero-description">Nơi Freelancer thiết kế đa phương tiện đăng tải Portfolio và Khách hàng tìm kiếm người kết nối ý tưởng.</p>
+            <div class="hero-actions">
+              <button class="hero-primary" data-page="freelancers">Tôi là Freelancer - Bắt đầu miễn phí</button>
+              <button class="hero-secondary" data-page="freelancers">Tôi cần thuê thiết kế</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Tác phẩm nổi bật">
+            <div class="art-grid">
+              <article class="art-card coral" data-project="1">
+                <div class="card-top"><span>Branding</span><button>↗</button></div>
+                <div class="pack pack-coral"><span>nova</span><b>01</b></div>
+              </article>
+              <article class="art-card blue" data-project="2">
+                <div class="card-top"><span>UI/UX</span><button>↗</button></div>
+                <div class="phone-mockup"><div class="phone-screen"><i></i><b>Safe<br/>Space</b><small>Design system</small></div></div>
+              </article>
+              <article class="art-card yellow" data-project="3">
+                <div class="card-top"><span>3D</span><button>↗</button></div>
+                <div class="letter-3d">R</div>
+              </article>
+              <article class="art-card dark" data-project="4">
+                <div class="card-top"><span>Motion</span><button>↗</button></div>
+                <div class="orb"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <section class="discover-section">
+          <label class="hero-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" placeholder="Tìm kiếm" />
+            <button type="button" aria-label="Tìm hình ảnh">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="m5 17 5-5 4 4 3-3 3 4"/></svg>
+            </button>
+          </label>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TUYỂN CHỌN HÔM NAY</p>
+              <h2>Tác phẩm nổi bật</h2>
+            </div>
+            <button class="text-button" data-page="freelancers">Xem tất cả <span>→</span></button>
+          </div>
+
+          <div class="filters" id="filters">
+            <button class="filter-chip active" data-filter="all">Tất cả</button>
+            <button class="filter-chip" data-filter="UI/UX">UI/UX</button>
+            <button class="filter-chip" data-filter="Branding">Branding</button>
+            <button class="filter-chip" data-filter="3D">3D & Motion</button>
+            <button class="filter-chip" data-filter="Video">Video</button>
+            <button class="filter-chip" data-filter="Illustration">Illustration</button>
+          </div>
+
+          <div class="project-grid" id="projectGrid"></div>
+          <div class="home-filter-layout">
+            <aside class="side-filters">
+              <h3>Phần mềm sử dụng</h3>
+              <label><input type="checkbox" value="Figma" /> Figma</label>
+              <label><input type="checkbox" value="Photoshop" /> Photoshop</label>
+              <label><input type="checkbox" value="Illustrator" /> Illustrator</label>
+              <label><input type="checkbox" value="Premiere" /> Premiere</label>
+              <label><input type="checkbox" value="After Effects" /> After Effects</label>
+              <h3>Định dạng tệp</h3>
+              <label><input type="checkbox" value="PNG" /> PNG</label>
+              <label><input type="checkbox" value="JPEG" /> JPEG</label>
+              <label><input type="checkbox" value="MP3" /> MP3</label>
+              <label><input type="checkbox" value="MP4" /> MP4</label>
+              <label><input type="checkbox" value="PDF" /> PDF</label>
+            </aside>
+            <section class="more-projects">
+              <p class="eyebrow">CHỌN THEO CÔNG CỤ</p>
+              <h2>Thêm tác phẩm nổi bật</h2>
+              <div class="compact-project-grid">
+                <article><div class="compact-cover cover-orange"></div><h3>Bộ nhận diện thương hiệu</h3><p>Branding • 248 lượt thích</p></article>
+                <article><div class="compact-cover cover-blue"></div><h3>Thiết kế ứng dụng</h3><p>UI/UX • 192 lượt thích</p></article>
+                <article><div class="compact-cover cover-violet"></div><h3>Mô hình 3D nghệ thuật</h3><p>3D • 318 lượt thích</p></article>
+              </div>
+            </section>
+          </div>
+
+          <section class="process-section">
+            <p class="eyebrow">QUY TRÌNH TỰ ĐỘNG</p>
+            <h2>Từ ý tưởng đến thành phẩm trong 4 bước</h2>
+            <div class="process-grid">
+              <article><b>01</b><h3>Đăng portfolio</h3><p>Tạo hồ sơ năng lực và đăng tải tác phẩm theo lĩnh vực.</p></article>
+              <article><b>02</b><h3>Nhận yêu cầu và báo giá</h3><p>Thương lượng phạm vi, chi phí và số lần chỉnh sửa.</p></article>
+              <article><b>03</b><h3>Tạo cọc và sản xuất</h3><p>Khởi tạo dự án và theo dõi công việc bằng bảng Kanban.</p></article>
+              <article><b>04</b><h3>Nghiệm thu và tệp gốc</h3><p>Xác nhận kết quả, thanh toán và mở khóa file gốc.</p></article>
+            </div>
+          </section>
+
+          <section class="role-section">
+            <article class="role-card freelancer-role">
+              <p class="eyebrow">Dành cho freelancer</p>
+              <h2>Công cụ quản lý Portfolio và tìm kiếm khách hàng</h2>
+              <p>Quản lý hồ sơ, tải video/audio, theo dõi Kanban, nhận xét và tạo bản nháp.</p>
+              <button class="role-button" data-role-signup="freelancer">Tạo trang Portfolio</button>
+            </article>
+            <article class="role-card customer-role">
+              <p class="eyebrow">Dành cho khách hàng</p>
+              <h2>Thuê người phù hợp, theo dõi từng tiến độ</h2>
+              <p>Gửi yêu cầu, chọn freelancer, xem bản nháp, thanh toán và bàn giao.</p>
+              <button class="role-button" data-role-signup="customer">Đăng ký thuê thiết kế</button>
+            </article>
+          </section>
+        </section>
+      </section>
+
+      <section class="page" id="freelancersPage">
+        <div class="compact-heading">
+          <p class="eyebrow">CỘNG ĐỒNG SÁNG TẠO</p>
+          <h2>Tìm freelancer phù hợp</h2>
+        </div>
+        <div class="search-row">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="freelancerSearch" type="search" placeholder="Tìm theo tên, kỹ năng hoặc lĩnh vực" />
+          </label>
+        </div>
+        <div class="freelancer-grid" id="freelancerGrid"></div>
+      </section>
+
+      <section class="page" id="freelancerProfilePage">
+        <div class="public-freelancer-profile" id="publicFreelancerProfile" aria-live="polite">
+          <button class="profile-back-button" data-profile-action="back">← Danh sách Freelancer</button>
+          <p class="public-profile-loading">Đang tải hồ sơ Freelancer...</p>
+        </div>
+      </section>
+
+      <section class="page" id="adminPage">
+        <div class="admin-shell">
+          <aside class="admin-sidebar">
+            <p class="eyebrow">QUẢN TRỊ HỆ THỐNG</p>
+            <button class="admin-side-link active" data-admin-tab="overview">Tổng quan</button>
+            <button class="admin-side-link" data-admin-tab="users">Người dùng</button>
+            <button class="admin-side-link" data-admin-tab="moderation">Kiểm duyệt</button>
+            <button class="admin-side-link" data-admin-tab="projects">Dự án & Escrow</button>
+            <button class="admin-side-link" data-admin-tab="disputes">Tranh chấp</button>
+            <button class="admin-side-link" data-admin-tab="payouts">Yêu cầu rút tiền</button>
+          </aside>
+          <div class="admin-content">
+            <div class="dashboard-top">
+              <div><p class="eyebrow" id="adminSectionEyebrow">TỔNG QUAN</p><h2 id="adminSectionTitle">Quản trị PortFrame</h2></div>
+              <span class="admin-status">Hệ thống hoạt động</span>
+            </div>
+            <div class="admin-stats" id="adminStats">
+              <article><span>Người dùng</span><b id="adminUserCount">--</b><small>toàn hệ thống</small></article>
+              <article><span>Freelancer</span><b id="adminFreelancerCount">--</b><small>đang hoạt động</small></article>
+              <article><span>Dự án</span><b id="adminProjectCount">--</b><small>đang vận hành</small></article>
+              <article><span>Ví Escrow</span><b id="adminEscrowTotal">--</b><small>đang giữ</small></article>
+            </div>
+            <div id="adminView" class="admin-view" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="projectsPage">
+        <div id="customerProjectsView" class="customer-projects" hidden>
+          <div class="dashboard-top">
+            <div>
+              <p class="eyebrow">DÀNH CHO KHÁCH HÀNG</p>
+              <h2>Tiến độ dự án của bạn</h2>
+            </div>
+            <button class="outline-button" data-page="home">Khám phá Portfolio</button>
+          </div>
+          <div id="customerProjectList" class="customer-project-list" aria-live="polite"></div>
+        </div>
+        <div class="dashboard-shell">
+          <aside class="dashboard-sidebar">
+            <button class="brand compact" data-page="home"><span class="brand-mark">P</span><span>Port<span>Flow</span></span></button>
+            <nav>
+              <button class="side-link active" data-project-tab="board">▦ <span>Bảng dự án</span></button>
+              <button class="side-link" data-project-tab="messages">◫ <span>Tin nhắn</span><b>3</b></button>
+              <button class="side-link" data-project-tab="payments">◈ <span>Thanh toán</span></button>
+              <button class="side-link" data-project-tab="files">↧ <span>Tệp tin</span></button>
+            </nav>
+          </aside>
+          <div class="dashboard-content">
+            <div class="dashboard-top">
+              <div>
+                <p class="eyebrow">DỰ ÁN ĐANG THỰC HIỆN</p>
+                <h2>Thiết kế nhận diện thương hiệu</h2>
+              </div>
+              <div class="project-members">
+                <span>HN</span><span>TC</span><button>+3</button>
+              </div>
+            </div>
+            <div class="board" id="board">
+              <div class="kanban-column" data-status="todo">
+                <div class="column-heading"><span>Việc cần làm</span><b>3</b><button>+</button></div>
+                <div class="task-card" draggable="true"><small>Branding</small><h3>Research & moodboard</h3><p>Research đối thủ và định hướng hình ảnh</p><footer><span class="avatar violet">HN</span><time>28 Th12</time></footer></div>
+                <div class="task-card" draggable="true"><small>Strategy</small><h3>Lên concept màu sắc</h3><p>Chuẩn hóa tone và key visual</p><footer><span class="avatar coral">TC</span><time>30 Th12</time></footer></div>
+              </div>
+              <div class="kanban-column" data-status="doing">
+                <div class="column-heading"><span>Đang thực hiện</span><b>2</b><button>+</button></div>
+                <div class="task-card" draggable="true"><small>UI/UX</small><h3>Thiết kế landing page</h3><p>Hero, giới thiệu và portfolio</p><div class="progress"><i style="width:68%"></i></div><footer><span class="avatar blue">MU</span><time>31 Th12</time></footer></div>
+                <div class="task-card" draggable="true"><small>Identity</small><h3>Thiết kế logo</h3><p>Hoàn thiện 3 hướng khác nhau</p><footer><span class="avatar violet">HN</span><time>02 Th1</time></footer></div>
+              </div>
+              <div class="kanban-column" data-status="review">
+                <div class="column-heading"><span>Khách hàng xem lại</span><b>1</b><button>+</button></div>
+                <div class="task-card review-card" draggable="true"><small>Packaging</small><h3>Bản mockup bao bì</h3><p>Chờ phản hồi lần chỉnh sửa đầu tiên</p><div class="draft-preview"><span>n</span></div><footer><span class="avatar coral">TC</span><time>Hôm nay</time></footer></div>
+              </div>
+              <div class="kanban-column" data-status="done">
+                <div class="column-heading"><span>Hoàn thành</span><b>4</b><button>+</button></div>
+                <div class="task-card completed" draggable="true"><small>Research</small><h3>Brief & scope</h3><p>Đã chốt yêu cầu và thời gian</p><footer><span class="avatar green">✓</span><time>24 Th12</time></footer></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="accountPage">
+        <div class="account-settings">
+          <div class="account-heading">
+            <div>
+              <p class="eyebrow">HỒ SƠ CỦA BẠN</p>
+              <h2>Cài đặt tài khoản</h2>
+              <p id="accountRoleDescription">Cập nhật thông tin tài khoản của bạn.</p>
+            </div>
+            <span id="accountRoleBadge" class="account-role-badge"></span>
+          </div>
+          <p id="accountProfileStatus" class="account-status" aria-live="polite"></p>
+          <form id="accountProfileForm" class="account-card">
+            <section class="account-section">
+              <h3>Thông tin cá nhân</h3>
+              <div class="account-fields">
+                <label>Họ và tên <input name="name" required maxlength="120" autocomplete="name" /></label>
+                <label>Email <input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+              </div>
+            </section>
+            <fieldset class="account-section account-role-section" data-account-section="contact" hidden disabled>
+              <h3>Thông tin liên hệ</h3>
+              <div class="account-fields">
+                <label>Số điện thoại <input name="phone" type="tel" maxlength="120" autocomplete="tel" placeholder="VD: 090 123 4567" /></label>
+              </div>
+            </fieldset>
+            <fieldset class="account-section account-role-section" data-account-section="payments" hidden disabled>
+              <h3>Tài khoản nhận thanh toán</h3>
+              <p class="account-help">Thông tin chỉ dùng trong bản demo, chưa kết nối giao dịch thật.</p>
+              <div class="account-fields">
+                <label>Ngân hàng <input name="bank_name" maxlength="120" placeholder="Tên ngân hàng" /></label>
+                <label>Tên chủ tài khoản <input name="bank_account_name" maxlength="120" autocomplete="off" /></label>
+                <label>Số tài khoản <input name="bank_account_number" type="password" maxlength="120" autocomplete="new-password" /></label>
+                <label>Ví điện tử <input name="wallet_provider" maxlength="120" placeholder="MoMo, ZaloPay..." /></label>
+                <label>Tài khoản ví / số điện thoại <input name="wallet_account" maxlength="120" autocomplete="off" /></label>
+              </div>
+            </fieldset>
+            <fieldset class="account-section account-role-section" data-account-section="social" hidden disabled>
+              <h3>Lĩnh vực và mạng xã hội</h3>
+              <div class="account-fields">
+                <label>Lĩnh vực chuyên môn <input name="profession" maxlength="120" placeholder="VD: UI/UX Designer" /></label>
+                <label>LinkedIn <input name="linkedin_url" type="url" maxlength="320" placeholder="https://linkedin.com/in/..." /></label>
+                <label>Behance <input name="behance_url" type="url" maxlength="320" placeholder="https://behance.net/..." /></label>
+                <label>Dribbble <input name="dribbble_url" type="url" maxlength="320" placeholder="https://dribbble.com/..." /></label>
+                <label>Instagram <input name="instagram_url" type="url" maxlength="320" placeholder="https://instagram.com/..." /></label>
+              </div>
+            </fieldset>
+            <button class="primary-button" type="submit">Lưu thay đổi</button>
+          </form>
+          <form id="accountPasswordForm" class="account-card account-role-section" data-account-section="password" hidden>
+            <section class="account-section">
+              <h3>Đổi mật khẩu</h3>
+              <div class="account-fields">
+                <label>Mật khẩu hiện tại <input name="current_password" type="password" required autocomplete="current-password" /></label>
+                <label>Mật khẩu mới <input name="new_password" type="password" required minlength="8" autocomplete="new-password" /></label>
+                <label>Nhập lại mật khẩu mới <input name="confirm_password" type="password" required minlength="8" autocomplete="new-password" /></label>
+              </div>
+            </section>
+            <p id="accountPasswordStatus" class="account-status" aria-live="polite"></p>
+            <button class="outline-button" type="submit">Cập nhật mật khẩu</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <button class="brand footer-logo" data-page="home" aria-label="PortFlow trang chủ">
+          <span class="brand-mark">P</span>
+          <span>Port<span>Flow</span></span>
+        </button>
+        <p>Website quản lý Portfolio và dự án của freelancer thiết kế đa phương tiện</p>
+        <small>©2026 - PortFrame copyright</small>
+      </div>
+      <nav class="footer-nav" aria-label="Liên kết cuối trang">
+        <button data-page="projects">Dự án</button>
+        <button data-page="projects">Bảo mật</button>
+        <button data-page="projects">Báo cáo lỗi</button>
+        <button data-page="projects">Liên hệ</button>
+      </nav>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"></div>
+    <aside class="detail-panel" id="detailPanel" aria-hidden="true"></aside>
+
+    <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <button class="modal-close" data-close-auth aria-label="Đóng">×</button>
+      <div class="auth-art">
+        <div class="auth-orb"></div>
+        <p>Make work<br/><em>visible.</em></p>
+      </div>
+      <div class="auth-form">
+        <p class="eyebrow">CHÀO MỪNG ĐẾN PORTFLOW</p>
+        <h2 id="authTitle">Đăng nhập</h2>
+        <form id="authForm">
+          <label>Họ và tên <input id="authName" name="name" placeholder="Nguyễn An" /></label>
+          <label>Email <input name="email" type="email" required placeholder="name@email.com" /></label>
+          <label>Mật khẩu <input name="password" type="password" required minlength="8" placeholder="••••••••" /></label>
+          <label id="confirmPasswordLabel">Nhập lại mật khẩu <input id="confirmPassword" name="confirm_password" type="password" required minlength="8" placeholder="••••••••" /></label>
+          <fieldset id="roleSelector">
+            <legend>Bạn là</legend>
+            <label><input type="radio" name="role" value="customer" checked /> Khách hàng</label>
+            <label><input type="radio" name="role" value="freelancer" /> Freelancer</label>
+          </fieldset>
+          <button class="primary-button full" id="authSubmitButton" type="submit">Đăng nhập</button>
+        </form>
+        <button class="google-button"><span>G</span> Tiếp tục với Google</button>
+        <p class="auth-switch">Chưa có tài khoản? <button id="authSwitch">Đăng ký</button></p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
